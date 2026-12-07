@@ -39,16 +39,16 @@ public class CatInteraction : MonoBehaviour
     // mouse movement here as a custom component that reads input and uses Update() to change over time
     void Update()
     {
-        if (!gameOver && Input.GetMouseButtonDown(0))
+        if (GameManager.Instance.IsPlaying && !GameManager.Instance.IsPaused && !gameOver && Input.GetMouseButtonDown(0))
         {
             SelectFood();
         }
-        if (!gameOver && Input.GetMouseButton(0) && selectedObject != null)
+        if (GameManager.Instance.IsPlaying && !GameManager.Instance.IsPaused && !gameOver && Input.GetMouseButton(0) && selectedObject != null)
         {
             DragFood();
 
         }
-        if (!gameOver && Input.GetMouseButtonUp(0) && selectedObject != null)
+        if (GameManager.Instance.IsPlaying && !GameManager.Instance.IsPaused && !gameOver && Input.GetMouseButtonUp(0) && selectedObject != null)
         {
             ReleaseFood();
         }
@@ -59,6 +59,9 @@ public class CatInteraction : MonoBehaviour
             {
                 catBodyRenderer.material.SetTexture("_BaseMap", idleTexture);
             }
+        }
+        if (!gameOver && Input.GetKeyDown(KeyCode.Escape))
+        {
         }
     }
     private void SelectFood()
